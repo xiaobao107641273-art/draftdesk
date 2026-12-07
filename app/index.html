@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DraftDesk — LoL Macro Scouting &amp; Fearless Draft Organizer</title>
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <div class="logo">DD</div>
+    <div>
+      <h1>DraftDesk</h1>
+      <p class="tagline">Macro Scouting &amp; Fearless Draft Organizer — Cloud9 × JetBrains, Category 2 (LoL)</p>
+    </div>
+  </div>
+  <div class="badges">
+    <span class="badge" id="patchBadge">patch …</span>
+    <span class="badge" id="champSourceBadge">champions: …</span>
+    <span class="badge warn" id="scoutSourceBadge">scouting: …</span>
+  </div>
+</header>
+
+<section class="seriesbar card">
+  <div class="series-controls">
+    <label>Series format
+      <select id="seriesFormat">
+        <option value="3">Best of 3</option>
+        <option value="5" selected>Best of 5</option>
+      </select>
+    </label>
+    <div class="game-tabs" id="gameTabs"></div>
+    <button id="nextGameBtn" class="btn primary" disabled>Finish game → start next (Fearless lockout)</button>
+    <button id="undoBtn" class="btn">Undo</button>
+    <button id="resetBtn" class="btn danger">Reset series</button>
+  </div>
+  <div class="series-controls">
+    <button id="exportBtn" class="btn">Export draft (JSON)</button>
+    <label class="btn file-btn">Import draft (JSON)
+      <input type="file" id="importDraftInput" accept="application/json" hidden>
+    </label>
+    <label class="btn file-btn">Import GRID scouting export (JSON)
+      <input type="file" id="importScoutInput" accept="application/json" hidden>
+    </label>
+    <span class="hint">Fearless Draft: champions picked in earlier games are locked for the rest of the series.</span>
+  </div>
+</section>
+
+<main class="layout">
+  <aside class="teamcol blue card" id="blueCol"></aside>
+
+  <section class="centercol">
+    <div class="card stepbanner" id="stepBanner">Loading champion data…</div>
+
+    <div class="card">
+      <div class="grid-tools">
+        <input type="search" id="champSearch" placeholder="Search champions…">
+        <div class="chips" id="tagChips"></div>
+      </div>
+      <div class="champ-grid" id="champGrid"></div>
+      <div class="legend">
+        <span><i class="sw available"></i>Available</span>
+        <span><i class="sw banned"></i>Banned</span>
+        <span><i class="sw picked"></i>Picked</span>
+        <span><i class="sw fearless"></i>Fearless-locked (earlier game)</span>
+      </div>
+    </div>
+
+    <div class="card" id="analysisCard">
+      <h2>Live draft read <span class="sub">win-probability estimate &amp; composition comparison</span></h2>
+      <div class="winbar">
+        <div class="winbar-blue" id="winBarBlue"></div>
+        <div class="winbar-red" id="winBarRed"></div>
+      </div>
+      <div class="winlabels"><span id="winLabelBlue"></span><span id="winLabelRed"></span></div>
+      <div id="winCurve" class="wincurve"></div>
+      <div id="featureBars"></div>
+      <ul class="drivers" id="driverList"></ul>
+      <p class="fineprint" id="winNote"></p>
+    </div>
+
+    <div class="card" id="strategyCard">
+      <h2>How to win <span class="sub">counter-strategies from the scouting report</span></h2>
+      <div id="strategyList"></div>
+    </div>
+  </section>
+
+  <aside class="teamcol red card" id="redCol"></aside>
+</main>
+
+<section class="card" id="scoutingCard">
+  <h2>Opponent scouting <span class="sub" id="scoutSummary"></span></h2>
+  <div class="scout-grid">
+    <div>
+      <h3>Macro tendencies</h3>
+      <div class="macro-cards" id="macroCards"></div>
+      <h3>Game-1 priority picks <span class="sub">(what they want first)</span></h3>
+      <div id="gameOneList"></div>
+    </div>
+    <div>
+      <h3>Most-picked champions</h3>
+      <div id="topPicksList"></div>
+      <h3>Champion pool by role</h3>
+      <div id="poolByRole"></div>
+    </div>
+    <div>
+      <h3>Ban pressure</h3>
+      <p class="mini-head">Most banned <em>against</em> them</p>
+      <div id="bannedAgainstList"></div>
+      <p class="mini-head">Their own favourite bans</p>
+      <div id="ownBansList"></div>
+      <h3>Fearless pool depth <span class="sub">(distinct champions shown per role, by game #)</span></h3>
+      <div id="fearlessDepth"></div>
+    </div>
+  </div>
+</section>
+
+<section class="card">
+  <h2>Draft log</h2>
+  <ol class="draft-log" id="draftLog"></ol>
+</section>
+
+<footer class="foot">
+  DraftDesk is a coaching-support tool. Champion data: Riot Data Dragon (public static data).
+  Scouting data shown is a fictional sample until a GRID export is imported — see <code>docs/GRID-ADAPTER.md</code>.
+  Not affiliated with Riot Games or Cloud9.
+</footer>
+
+<script src="js/champion-snapshot.js"></script>
+<script src="js/scouting-sample.js"></script>
+<script src="js/draft-engine.js"></script>
+<script src="js/analysis.js"></script>
+<script src="js/data-provider.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
